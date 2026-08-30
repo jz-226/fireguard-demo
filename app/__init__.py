@@ -1,0 +1,2 @@
+"""FireGuard application package."""
+

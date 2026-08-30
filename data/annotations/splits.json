@@ -1,0 +1,8 @@
+{
+  "dataset_version": "synthetic-demo-v0.1",
+  "splits": {
+    "train": ["syn-001", "syn-002"],
+    "validation": ["syn-003"],
+    "test": ["syn-004"]
+  }
+}

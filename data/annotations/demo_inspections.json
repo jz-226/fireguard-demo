@@ -1,0 +1,6 @@
+[
+  {"id":"syn-001","data_origin":"synthetic","text":"二楼西侧疏散通道堆放纸箱，室内消火栓前有遮挡。","labels":["evacuation_obstruction","fire_facility_obstruction"]},
+  {"id":"syn-002","data_origin":"synthetic","text":"地下车库配电箱附近发现私拉乱接插线板。","labels":["electrical_risk"]},
+  {"id":"syn-003","data_origin":"synthetic","text":"仓库门口堆放油漆桶和纸箱，需现场核实。","labels":["flammable_storage"]},
+  {"id":"syn-004","data_origin":"synthetic","text":"三楼会议室照明正常，未发现本演示标签对应的异常。","labels":["unknown"]}
+]
