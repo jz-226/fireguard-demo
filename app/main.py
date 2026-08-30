@@ -4,6 +4,7 @@ import json
 import os
 import time
 import csv
+import logging
 from uuid import uuid4
 from io import StringIO
 from contextlib import asynccontextmanager
@@ -22,10 +23,15 @@ from app.nlp import MODEL_VERSION, analyze
 from app.retrieval import search
 from app.schemas import AIKnowledgeDraftCreate, AIKnowledgeDraftReview, AnalysisResponse, AssignmentRequest, InspectionRequest, KnowledgeDocumentCreate, KnowledgeGapCreate, LoginRequest, ReinspectionRequest, ReviewRequest, SupplementRequest, WorkActionRequest, WorkOrderCreate
 
+logger = logging.getLogger("fireguard.startup")
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    _auth_secret()
+    try:
+        _auth_secret()
+    except RuntimeError:
+        logger.error("启动失败：Render 的 AUTH_SECRET 未配置，或长度少于 32 位。")
+        raise
     last_error: Exception | None = None
     for _attempt in range(15):
         try:
@@ -36,6 +42,7 @@ async def lifespan(_: FastAPI):
             last_error = error
             time.sleep(1)
     if last_error:
+        logger.error("启动失败：无法连接 PostgreSQL。请检查 Render 的 DATABASE_URL 是否使用同地区数据库的 Internal Database URL。")
         raise last_error
     yield
 
