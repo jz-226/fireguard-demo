@@ -9,8 +9,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY data ./data
-COPY tests ./tests
-COPY scripts ./scripts
 
 EXPOSE 8000
 # Render assigns the listening port through the PORT environment variable.
